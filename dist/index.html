@@ -55,7 +55,7 @@
   <meta property="twitter:url" content="https://zephyr-devs.vercel.app/">
   <meta property="twitter:title" content="ZephyrDevs | Premium Web Development &amp; AI Integrations">
   <meta property="twitter:description" content="Premium design and development agency building fast, responsive, and intelligence-driven web applications using HTML5, Node.js, Firebase, Google Gemini, and Anthropic Claude.">
-  <meta property="twitter:image" content="https://zephyr-devs.vercel.app/zephyrlogo.jpg">
+  <meta property="twitter:image" content="https://zephyr-devs.vercel.app/zephyrlogo.jpg">
   <link rel="icon" type="image/jpeg" href="/assets/zephyrlogo-CVtEupYg.jpg">
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -92,8 +92,8 @@
     ]
   }
   </script>
-  <script type="module" crossorigin src="/assets/main-iUhpr5iD.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/style-Cb7i28nB.css">
+  <script type="module" crossorigin src="/assets/main-ScQ9TXLt.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CFHlJCwM.css">
 </head>
 <body class="loading-active">
   <!-- Grain Overlay -->
@@ -111,21 +111,42 @@
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
 
-  <!-- Cinematic Intro Gate -->
+  <!-- Cinematic Intro Gate — Atelier opening sequence -->
   <div id="intro-gate" class="intro-gate">
     <div class="intro-panel"></div>
-    <div class="intro-content">
-      <img src="/assets/zephyrlogo-CVtEupYg.jpg" alt="ZephyrDevs Logo" class="intro-logo">
-      <div class="intro-tagline" id="intro-tagline"></div>
-      <div class="intro-subtitle">zephyrdevs — 2026</div>
+    <div class="a-loader-ghost" aria-hidden="true">Z</div>
+    <div class="a-loader-grid" aria-hidden="true"></div>
+    <div class="a-loader-scan" aria-hidden="true"></div>
+    <span class="a-loader-corner tl" aria-hidden="true"></span>
+    <span class="a-loader-corner tr" aria-hidden="true"></span>
+    <span class="a-loader-corner bl" aria-hidden="true"></span>
+    <span class="a-loader-corner br" aria-hidden="true"></span>
+
+    <div class="a-loader-top" aria-hidden="true">
+      <span>Zephyr<span class="a-loader-slash">/</span>Studio</span>
+      <span>Est. 2026 &middot; Patna, IN</span>
     </div>
+
+    <div class="intro-content">
+      <div class="a-loader-mark">
+        <img src="/assets/zephyrlogo-CVtEupYg.jpg" alt="ZephyrDevs Logo" class="intro-logo">
+        <span class="a-loader-orbit" aria-hidden="true"></span>
+      </div>
+      <div class="intro-tagline" id="intro-tagline"></div>
+      <div class="intro-subtitle">Design &middot; Engineering &middot; Intelligence</div>
+    </div>
+
     <div class="intro-meta">
       <div class="intro-meta-info">
-        <span class="intro-loading-text">We Levlled Up.</span>
+        <span class="intro-loading-text">A new chapter.</span>
         <span class="intro-counter"><span id="intro-counter-val">000</span><span class="intro-counter-percent">%</span></span>
       </div>
       <div class="intro-progress-track">
         <div class="intro-progress-fill" id="intro-progress"></div>
+      </div>
+      <div class="a-loader-foot" aria-hidden="true">
+        <span>Preparing the canvas</span>
+        <span>Good things take a moment</span>
       </div>
     </div>
   </div>
@@ -303,8 +324,9 @@
     <!-- ── 3. PORTFOLIO — Editorial Numbered Rows ─────────────────────── -->
     <section id="showcase" class="section-v2">
       <div class="section-header-v2 bento-reveal">
-        <span class="label-tag">Portfolio</span>
-        <h2>Recent Work</h2>
+        <span class="a-section-index">01 / Portfolio</span>
+        <span class="label-tag">Selected work</span>
+        <h2>Work with a point of view.</h2>
         <p>A handpicked selection of custom web applications and live productions we've shipped for clients.</p>
       </div>
 
@@ -429,8 +451,9 @@
     <section id="testimonials" class="section-v2">
       <div class="section-header-v2 reveal" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
         <div>
-          <span class="label-tag">Testimonials</span>
-          <h2>Client Voices</h2>
+          <span class="a-section-index">03 / Feedback</span>
+          <span class="label-tag">In their words</span>
+          <h2>In their words.</h2>
           <p>What our clients say about working alongside ZephyrDevs.</p>
         </div>
         <button class="btn-gold" onclick="openReviewSubmissionModal()" style="padding: 10px 22px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
@@ -499,8 +522,9 @@
     <!-- ── 6. SERVICES — Icon Card Grid ──────────────────────────────── -->
     <section id="services-preview" class="section-v2">
       <div class="section-header-v2 reveal">
-        <span class="label-tag">What We Build</span>
-        <h2>Our Services</h2>
+        <span class="a-section-index">02 / Capabilities</span>
+        <span class="label-tag">What we build</span>
+        <h2>What we do.</h2>
         <p>We build lightweight interfaces integrated with the most powerful AI tools available today.</p>
       </div>
 
@@ -553,8 +577,9 @@
     <!-- ── 7. PROCESS — Horizontal Scroll Timeline ────────────────────── -->
     <section id="lifecycle" class="process-section">
       <div class="section-header-v2 reveal" style="padding: 0 0 48px;">
-        <span class="label-tag">02 / How We Work</span>
-        <h2>From zero to shipped.<br><em style="font-style:italic; color: var(--text-secondary);">No detours.</em></h2>
+        <span class="a-section-index">04 / Process</span>
+        <span class="label-tag">How we work</span>
+        <h2>From first sketch to shipped.<br><em style="font-style:italic; color: var(--text-muted);">No detours.</em></h2>
         <p>We start by listening, design architecture before coding, and ship daily commits with weekly live demos.</p>
         <div class="process-hint" style="margin-top:12px; text-align:left;">← Scroll to explore →</div>
       </div>
@@ -599,8 +624,9 @@
     <!-- ── 8. TEAM — FOUNDERS (MOVED DOWNWARDS) ────────────────────────── -->
     <section id="founders" class="section-v2">
       <div class="section-header-v2 reveal">
+        <span class="a-section-index">05 / People</span>
         <span class="label-tag">Leadership</span>
-        <h2>Meet the Founders</h2>
+        <h2>The people behind it.</h2>
         <p>A team of design-obsessed engineers pushing the boundaries of custom web experiences.</p>
       </div>
 
@@ -654,8 +680,9 @@
     <!-- ── 9. FAQ ──────────────────────────────────────────────────────── -->
     <section id="faq" class="section-v2">
       <div class="section-header-v2 reveal">
+        <span class="a-section-index">06 / Details</span>
         <span class="label-tag">FAQ</span>
-        <h2>Frequently Asked Questions</h2>
+        <h2>Good questions.</h2>
         <p>Quick answers to common questions about timelines, deliverables, backends, and AI integrations.</p>
       </div>
 
@@ -713,7 +740,7 @@
 
     <!-- ── 10. CTA BANNER — Full Bleed ────────────────────────────────── -->
     <section class="cta-banner-v2 reveal reveal-scale">
-      <h2>Ready to Build<br>Something Exceptional?</h2>
+      <h2>Let's make something<br>worth <em>feeling.</em></h2>
       <p>
         Whether you need a fast landing page or a full-stack app with dual-AI capabilities, we have flexible plans starting from <strong style="color: var(--neon-cyan);">₹1,999/year</strong>.
       </p>
@@ -857,7 +884,7 @@
     </div>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js"></script>
 
   <!-- Device Slideshow Script -->
   <script>

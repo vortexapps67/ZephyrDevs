@@ -339,12 +339,12 @@ void main() {
     const uSpaceLoc = gl.getUniformLocation(program, "u_space")
     const uCursorLoc = gl.getUniformLocation(program, "u_cursor")
 
-    // Colors mapping (low -> high, exact colors)
+    // Colors mapping (low -> high) — warm atelier ink, ember and bone
     const colorData = new Float32Array([
-      0.012, 0.071, 0.055,  // #03120E
-      0.055, 0.486, 0.353,  // #0E7C5A
-      0.486, 0.898, 0.467,  // #7CE577
-      0.957, 1.000, 0.780,  // #F4FFC7
+      0.078, 0.043, 0.031,  // #140B08
+      0.478, 0.118, 0.047,  // #7A1E0C
+      1.000, 0.478, 0.239,  // #FF7A3D
+      1.000, 0.902, 0.788,  // #FFE6C9
       0.0, 0.0, 0.0,
       0.0, 0.0, 0.0,
       0.0, 0.0, 0.0,

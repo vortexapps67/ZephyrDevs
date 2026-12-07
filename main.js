@@ -5,7 +5,7 @@ let dbState = {
   announcement: { active: false, text: '' },
   team: {},
   password: 'admin00', // Default fallback
-  loadingText: 'We Levlled Up.',
+  loadingText: 'A new chapter.',
   customConfig: null,
   themeAccent: 'lime',
   activityLogs: [],
@@ -1154,13 +1154,13 @@ function handlePageLoad() {
       }, 150);
     } else if (taglineEl) {
       // Full cinematic loader (only on homepage)
-      // Build char-by-char tagline: "redesigned for speed"
+      // Build char-by-char tagline: "made to matter"
       const words = [
-        { text: 'redesigned', accent: false },
+        { text: 'made', accent: false },
         { text: ' ', accent: false },
-        { text: 'for', accent: false },
+        { text: 'to', accent: false },
         { text: ' ', accent: false },
-        { text: 'speed', accent: true }
+        { text: 'matter', accent: true }
       ];
 
       let charIndex = 0;
@@ -1335,7 +1335,8 @@ window.initFirebaseProxy = function () {
       } else if (key === 'pendingTestimonials') {
         renderAdminPendingTestimonials();
       } else if (key === 'themeAccent') {
-        applyThemeAccent(val);
+        // Preserve the new art-directed default until a visitor picks an accent.
+        applyThemeAccent(userChoseAccent ? val : 'lime');
       } else if (key === 'activityLogs') {
         renderActivityLogs(val);
       } else if (key === 'loadingText') {
@@ -2524,7 +2525,10 @@ window.togglePasscodeVisibility = function () {
   }
 };
 
+let userChoseAccent = false;
+
 window.updateThemeSettings = async function (themeValue) {
+  userChoseAccent = true;
   applyThemeAccent(themeValue);
   try {
     await firebaseCall('updateThemeAccent', themeValue);
@@ -2538,36 +2542,36 @@ function applyThemeAccent(theme) {
   
   const themes = {
     lime: {
-      cyan: '#a3e635',
-      cyanGlow: 'rgba(163, 230, 53, 0.35)',
-      violet: '#bef264',
-      violetGlow: 'rgba(190, 242, 100, 0.25)',
-      green: '#ccff00',
-      greenGlow: 'rgba(204, 255, 0, 0.3)'
+      cyan: '#ff4d1f',
+      cyanGlow: 'rgba(255, 77, 31, 0.35)',
+      violet: '#ff9d6c',
+      violetGlow: 'rgba(255, 157, 108, 0.25)',
+      green: '#ffcb8a',
+      greenGlow: 'rgba(255, 203, 138, 0.3)'
     },
     amber: {
-      cyan: '#c5ff1a',
-      cyanGlow: 'rgba(197, 255, 26, 0.35)',
-      violet: '#a3e635',
-      violetGlow: 'rgba(163, 230, 53, 0.28)',
-      green: '#bef264',
-      greenGlow: 'rgba(190, 242, 100, 0.25)'
+      cyan: '#e0a44a',
+      cyanGlow: 'rgba(224, 164, 74, 0.35)',
+      violet: '#ffd18a',
+      violetGlow: 'rgba(255, 209, 138, 0.25)',
+      green: '#f6e2b8',
+      greenGlow: 'rgba(246, 226, 184, 0.3)'
     },
     violet: {
-      cyan: '#ccff00',
-      cyanGlow: 'rgba(204, 255, 0, 0.35)',
-      violet: '#a3e635',
-      violetGlow: 'rgba(163, 230, 53, 0.25)',
-      green: '#84cc16',
-      greenGlow: 'rgba(132, 204, 22, 0.2)'
+      cyan: '#8f8bff',
+      cyanGlow: 'rgba(143, 139, 255, 0.35)',
+      violet: '#b9b6ff',
+      violetGlow: 'rgba(185, 182, 255, 0.25)',
+      green: '#d8d6ff',
+      greenGlow: 'rgba(216, 214, 255, 0.3)'
     },
     cyan: {
-      cyan: '#10b981',
-      cyanGlow: 'rgba(16, 185, 129, 0.35)',
-      violet: '#bef264',
-      violetGlow: 'rgba(190, 242, 100, 0.25)',
-      green: '#84cc16',
-      greenGlow: 'rgba(132, 204, 22, 0.2)'
+      cyan: '#2ec4a6',
+      cyanGlow: 'rgba(46, 196, 166, 0.35)',
+      violet: '#7fe0c9',
+      violetGlow: 'rgba(127, 224, 201, 0.25)',
+      green: '#c3f2e5',
+      greenGlow: 'rgba(195, 242, 229, 0.3)'
     }
   };
 
@@ -2638,17 +2642,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Dynamic Floating Navbar
   const navPill = document.querySelector('.nav-pill');
   if (navPill) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        navPill.style.padding = '10px 20px';
-        navPill.style.background = 'rgba(10, 11, 28, 0.85)';
-        navPill.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
-      } else {
-        navPill.style.padding = '14px 24px';
-        navPill.style.background = 'rgba(10, 11, 28, 0.65)';
-        navPill.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.2)';
-      }
-    });
+    // Let the stylesheet own the visual treatment; JS only toggles state.
+    const syncNav = () => navPill.classList.toggle('scrolled', window.scrollY > 50);
+    window.addEventListener('scroll', syncNav, { passive: true });
+    syncNav();
   }
 });
 
@@ -2845,16 +2842,64 @@ function initThemeToggle() {
   }
 
   btn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light-theme');
-    safeStorage.setItem('theme', isLight ? 'light' : 'dark');
-    
-    if (isLight) {
-      btn.querySelector('.sun-icon').style.display = 'none';
-      btn.querySelector('.moon-icon').style.display = 'block';
-    } else {
-      btn.querySelector('.sun-icon').style.display = 'block';
-      btn.querySelector('.moon-icon').style.display = 'none';
+    const sun = btn.querySelector('.sun-icon');
+    const moon = btn.querySelector('.moon-icon');
+    const goingLight = !document.body.classList.contains('light-theme');
+    const root = document.documentElement;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Origin of the morph — the centre of the toggle itself.
+    const rect = btn.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    root.style.setProperty('--theme-x', `${x}px`);
+    root.style.setProperty('--theme-y', `${y}px`);
+    root.style.setProperty('--theme-r', `${radius}px`);
+    root.classList.toggle('theme-to-light', goingLight);
+    root.classList.toggle('theme-to-dark', !goingLight);
+
+    const applyTheme = () => {
+      document.body.classList.toggle('light-theme', goingLight);
+      safeStorage.setItem('theme', goingLight ? 'light' : 'dark');
+      if (sun) sun.style.display = goingLight ? 'none' : 'block';
+      if (moon) moon.style.display = goingLight ? 'block' : 'none';
+      document.body.classList.add('theme-switching');
+    };
+    const cleanup = () => {
+      document.body.classList.remove('theme-switching');
+      root.classList.remove('theme-to-light', 'theme-to-dark');
+    };
+
+    // Preferred path: morph the entire rendered page between the two themes.
+    if (typeof document.startViewTransition === 'function' && !reduced) {
+      const transition = document.startViewTransition(applyTheme);
+      transition.finished.finally(cleanup);
+      return;
     }
+
+    // Fallback: expanding liquid curtain from the button.
+    const wipe = document.createElement('div');
+    wipe.className = 'theme-wipe';
+    wipe.style.left = `${x}px`;
+    wipe.style.top = `${y}px`;
+    wipe.style.background = goingLight ? '#f2ede4' : '#0c0a09';
+    document.body.appendChild(wipe);
+
+    const scale = (radius / 90) * 1.05;
+    wipe.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(0)', opacity: 1, borderRadius: '50%' },
+        { transform: `translate(-50%, -50%) scale(${scale * 0.92}) rotate(8deg)`, opacity: 1, borderRadius: '42% 58% 55% 45%', offset: 0.6 },
+        { transform: `translate(-50%, -50%) scale(${scale})`, opacity: 0, borderRadius: '50%' },
+      ],
+      { duration: 820, easing: 'cubic-bezier(.76, 0, .24, 1)', fill: 'forwards' }
+    );
+    setTimeout(applyTheme, 250);
+    setTimeout(() => { cleanup(); wipe.remove(); }, 850);
   });
 }
 
@@ -3369,24 +3414,20 @@ function init3DTilt() {
   const isMobile = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
   if (isMobile) return;
 
-  const tiltElements = document.querySelectorAll('.service-card-v2, .testi-card, .team-card-v2, .project-row, .hero-bento-card');
+  // Tilt the framed artwork only. Writing CSS variables instead of a full
+  // transform keeps the reveal animation and the editorial layout intact.
+  const tiltElements = document.querySelectorAll('.a-art-frame');
   tiltElements.forEach(el => {
     el.addEventListener('mousemove', (e) => {
       const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const width = rect.width;
-      const height = rect.height;
-      const xPct = (x / width) - 0.5;
-      const yPct = (y / height) - 0.5;
-      const maxTiltX = 8;
-      const maxTiltY = 8;
-      const tiltY = xPct * maxTiltY;
-      const tiltX = -yPct * maxTiltX;
-      el.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02) translate3d(0,0,0)`;
+      const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+      const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.setProperty('--tilt-y', `${(xPct * 6).toFixed(2)}deg`);
+      el.style.setProperty('--tilt-x', `${(-yPct * 6).toFixed(2)}deg`);
     });
     el.addEventListener('mouseleave', () => {
-      el.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) translate3d(0,0,0)`;
+      el.style.setProperty('--tilt-x', '0deg');
+      el.style.setProperty('--tilt-y', '0deg');
     });
   });
 }

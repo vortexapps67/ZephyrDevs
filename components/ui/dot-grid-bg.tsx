@@ -65,7 +65,7 @@ interface Dot {
 }
 
 export default function DotGridBackground({
-  dotColor = "#bef264", // Default to Cyber-Lime accent color
+  dotColor = "var(--a-accent, #ff4d1f)", // Default to the Atelier accent color
   dotSize = 2.5,
   dotSpacing = 28,
   orbitSpeed = 1.2,
